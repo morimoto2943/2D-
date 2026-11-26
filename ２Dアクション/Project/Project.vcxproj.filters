@@ -152,5 +152,8 @@
     <ClInclude Include="Source\Enemy\EnemyManager.h">
       <Filter>Source\Enemy</Filter>
     </ClInclude>
+    <ClInclude Include="Source\Enemy\EnemyParameter.h">
+      <Filter>Source\Enemy</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>

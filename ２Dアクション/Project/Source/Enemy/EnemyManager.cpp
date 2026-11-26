@@ -33,7 +33,7 @@ void StepEnemy()
 
 }
 
-void UpdeteEnemy()
+void UpdateEnemy()
 {
 	//Enemy‚ğXV
 
