@@ -238,3 +238,21 @@ void ChangeScene(Scene scene)
 	// シーンのループを終了させる
 	g_IsLoopEnd = true;
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#ifdef DEBAG
+	
+#endif

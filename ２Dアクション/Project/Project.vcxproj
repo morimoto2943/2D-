@@ -149,6 +149,7 @@
     <ClCompile Include="Source\Map\Block.cpp" />
     <ClCompile Include="Source\Map\MapChip.cpp" />
     <ClCompile Include="Source\Map\MapManager.cpp" />
+    <ClCompile Include="Source\Math\MyMath.cpp" />
     <ClCompile Include="Source\player\player.cpp" />
     <ClCompile Include="Source\Scene\GameClear\GameClearScene.cpp" />
     <ClCompile Include="Source\Scene\GameOver\GameOverScene.cpp" />
@@ -171,6 +172,7 @@
     <ClInclude Include="Source\Map\MapChip.h" />
     <ClInclude Include="Source\Map\MapManager.h" />
     <ClInclude Include="Source\Map\MapParameter.h" />
+    <ClInclude Include="Source\Math\MyMath.h" />
     <ClInclude Include="Source\player\player.h" />
     <ClInclude Include="Source\Scene\GameClear\GameClearScene.h" />
     <ClInclude Include="Source\Scene\GameOver\GameOverScene.h" />

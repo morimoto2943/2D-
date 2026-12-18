@@ -122,8 +122,8 @@ void StepPlayer()
 	// Y移動量に重力を反映
 	g_PlayerData.body.move.y += PLAYER_GRAVITY;
 
-	// ★【対策】落下速度の上限（クランプ）を設定する
-	// ※ブロックの厚みより小さい値（例: 10.0f ? 15.0f程度）に制限します
+	// ★【対策】落下速度の上限を設定する
+	// ※ブロックの厚みより小さい値に制限
 	float maxFallSpeed = 10.0f;
 	if (g_PlayerData.body.move.y > maxFallSpeed)
 	{
@@ -145,7 +145,7 @@ void StepPlayer()
 	// スペース入力（ジャンプ）
 	if (IsTriggerKey(KEY_SPACE)) // KEY_INPUT_SPACE から KEY_SPACE に変更
 	{
-		// ★ 追加：空中にいなければ（地上にいるときだけ）ジャンプする
+		// 空中にいなければ（地上にいるときだけ）ジャンプする
 		if (!g_PlayerData.body.isAir)
 		{
 			g_PlayerData.body.move.y = -PLAYER_JUMP_POWER;
@@ -194,13 +194,12 @@ void UpdatePlayer()
 		g_PlayerData.body.pos.y += g_PlayerData.body.groundBlock->move.y;
 	}
 
-	// ==========================================
-	// ★【追加】移動量（move）を実際の座標（pos）に足し込む
-	// ==========================================
+	
+	// ①　移動量（move）を実際の座標（pos）に足す
 	g_PlayerData.body.pos.x += g_PlayerData.body.move.x;
 	g_PlayerData.body.pos.y += g_PlayerData.body.move.y;
 
-	// ② 【重要】移動・衝突判定を行う「直前」に、一旦空中フラグを true にする
+	// ② 移動・衝突判定を行う「直前」に、一旦空中フラグを true にする
 	g_PlayerData.body.isAir = true;
 
 	// ③ マップとの衝突判定解決（ここで NormalBlock なら isAir = false になる）
@@ -231,15 +230,15 @@ void DrawPlayer()
 	{
 		if (animType == PLAYER_ANIM_ATTACK)
 		{
-			drawX -= 80.0f; // 攻撃の補正値（必要に応じて調整）
+			drawX -= 80.0f; // 攻撃の補正値
 		}
 		else if (animType == PLAYER_ANIM_JUMP)
 		{
-			drawX -= 10.0f;  // ジャンプの左向き補正（※ズレる場合は数値を変更してください）
+			drawX -= 10.0f;  // ジャンプの左向き補正
 		}
 		else if (animType == PLAYER_ANIM_FALL)
 		{
-			drawX -= 20.0f;  // 落下の左向き補正（※ズレる場合は数値を変更してください）
+			drawX -= 20.0f;  // 落下の左向き補正
 		}
 	}
 
@@ -285,8 +284,6 @@ PlayerData* GetPlayer()
 void StartPlayerAnimation(PlayerAnimationType anim)
 {
 	// 再生中のアニメーションであれば何もしない
-	// ※ただし、攻撃アニメーションを連打できるようにしたい場合はこのガードを調整するか、
-	//  同じアニメーションの再開を許可する処理にしてください。
 	if (anim == g_PlayerData.playAnim && g_PlayerData.animation[anim].active) return;
 
 	// 再生中アニメーション設定
@@ -312,8 +309,7 @@ void UpdatePlayerAnimation()
 	PlayerAnimationType animType = g_PlayerData.playAnim;
 	AnimationData* animData = &g_PlayerData.animation[animType];
 
-	// ★ 攻撃アニメーション中で、まだアニメーションが終了していない（activeがtrue）場合
-	// は、他のアニメーションに上書きさせずにアニメーションの更新だけ行う
+	// ★ 攻撃アニメーション中で、まだアニメーションが終了していない（activeがtrue）場合 は、他のアニメーションに上書きさせずにアニメーションの更新だけ行う
 	if (animType == PLAYER_ANIM_ATTACK && animData->active)
 	{
 		UpdateAnimation(animData);

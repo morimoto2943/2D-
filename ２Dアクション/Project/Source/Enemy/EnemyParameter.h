@@ -4,15 +4,17 @@
 #include "../Animation/Animation.h"
 #include "../Collision/Collision.h"
 #include "../Map/MapManager.h"
+#include "../Map/MapParameter.h"
+#include "../Collision/CollisionParameter.h"
 
 
 enum SukerutonAnimationType
 {
 	SUKERUTON_ANIM_IDLE,
 	SUKERUTON_ANIM_RUN,
-	SUKERUTON_ANIM_JUMP,
-	SUKERUTON_ANIM_FALL,
 	SUKERUTON_ANIM_LANDING,
+	SUKERUTON_ANIM_DEFEATED,
+	SUKERUTON_ANIM_DAMAGE,
 	SUKERUTON_ANIM_ATTACK,
 	SUKERUTON_ANIM_MAX,
 	SUKERUTON_ANIM_NONE = -1
@@ -27,6 +29,7 @@ struct SukerutonData
 	bool active;								// 生存フラグ
 	bool isTurn;								// 左を向いているか
 	Body body;
+	
 	bool isAir;									// 空中にいるか
 	float posX;									// X座標
 	float posY;									// Y座標

@@ -20,9 +20,8 @@ void UpdateInput()
 	// 入力状態をクリア
 	g_InputState = 0;
 
-	// ==========================================
+	
 	// キーボードの入力判定
-	// ==========================================
 	if (CheckHitKey(KEY_INPUT_UP) || CheckHitKey(KEY_INPUT_W))
 	{
 		g_InputState |= KEY_UP;
@@ -56,9 +55,8 @@ void UpdateInput()
 	if (CheckHitKey(KEY_INPUT_S)) { g_InputState |= KEY_S; }
 	if (CheckHitKey(KEY_INPUT_D)) { g_InputState |= KEY_D; }
 
-	// ==========================================
+	
 	// ゲームパッド（コントローラー）の入力判定
-	// ==========================================
 	int padState = GetJoypadInputState(DX_INPUT_PAD1);
 
 	if (padState & PAD_INPUT_UP) { g_InputState |= KEY_UP; }

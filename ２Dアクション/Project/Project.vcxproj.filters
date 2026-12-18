@@ -43,6 +43,9 @@
     <Filter Include="Source\Enemy">
       <UniqueIdentifier>{c3c2b1ca-d064-4664-8f72-a9cfe30b2b3e}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Source\Math">
+      <UniqueIdentifier>{085ea1df-a321-438f-b10e-5262e3f3a44d}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Source\Main.cpp">
@@ -92,6 +95,9 @@
     </ClCompile>
     <ClCompile Include="Source\Enemy\EnemyManager.cpp">
       <Filter>Source\Enemy</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Math\MyMath.cpp">
+      <Filter>Source\Math</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -154,6 +160,9 @@
     </ClInclude>
     <ClInclude Include="Source\Enemy\EnemyParameter.h">
       <Filter>Source\Enemy</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Math\MyMath.h">
+      <Filter>Source\Math</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

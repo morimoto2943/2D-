@@ -25,9 +25,8 @@ enum PlayerAnimationType
 #define PLAYER_WIDTH (1)
 #define PLAYER_HEIGHT (1)
 
-// ==========================================
-// ★ 1. 攻撃判定用の構造体を追加
-// ==========================================
+
+// 1. 攻撃判定用の構造体を追加
 struct AttackBox
 {
 	bool active;    // 判定が有効かどうか
@@ -56,9 +55,9 @@ struct PlayerData
 	PlayerAnimationType playAnim;				// 再生中のアニメーション
 	bool isAnimLock; // アニメーションの割り込みを禁止するかどうか
 
-	// ==========================================
-	// ★ 2. プレイヤーデータに攻撃判定を持たせる
-	// ==========================================
+	
+	//  2. プレイヤーデータに攻撃判定を持たせる
+	
 	AttackBox attackBox;
 };
 
